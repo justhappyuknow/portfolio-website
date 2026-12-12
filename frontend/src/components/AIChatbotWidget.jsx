@@ -32,7 +32,7 @@ export const AIChatbotWidget = () => {
 
     try {
       // Try fetching from Django API backend
-      const res = await fetch('http://localhost:8000/api/ai-chat/', {
+      const res = await fetch('/api/ai-chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: userText })
@@ -77,14 +77,12 @@ export const AIChatbotWidget = () => {
           style={{
             borderRadius: '9999px',
             padding: '14px 22px',
-            boxShadow: '0 8px 30px rgba(0, 242, 254, 0.4)',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
             display: 'flex',
             alignItems: 'center',
             gap: '10px'
           }}
         >
-          <Sparkles size={20} />
-          <span>Ask Pariyashi AI</span>
         </button>
       )}
 
@@ -95,7 +93,7 @@ export const AIChatbotWidget = () => {
           height: '480px',
           borderRadius: '20px',
           background: '#0f172a',
-          border: '1px solid rgba(0, 242, 254, 0.3)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8)',
           display: 'flex',
           flexDirection: 'column',
@@ -105,7 +103,7 @@ export const AIChatbotWidget = () => {
           {/* Header */}
           <div style={{
             padding: '16px 20px',
-            background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(121, 40, 202, 0.15))',
+            background: 'rgba(255, 255, 255, 0.03)',
             borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
             display: 'flex',
             alignItems: 'center',
@@ -116,11 +114,11 @@ export const AIChatbotWidget = () => {
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #00f2fe, #7928ca)',
+                background: '#fafafa',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#040814'
+                color: '#09090b'
               }}>
                 <Bot size={18} />
               </div>
@@ -156,8 +154,8 @@ export const AIChatbotWidget = () => {
                   maxWidth: '82%',
                   padding: '10px 14px',
                   borderRadius: m.sender === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                  background: m.sender === 'user' ? 'linear-gradient(135deg, #00f2fe, #4facfe)' : 'rgba(255, 255, 255, 0.08)',
-                  color: m.sender === 'user' ? '#040814' : '#f8fafc',
+                  background: m.sender === 'user' ? '#fafafa' : 'rgba(255, 255, 255, 0.06)',
+                  color: m.sender === 'user' ? '#09090b' : '#fafafa',
                   fontSize: '0.85rem',
                   lineHeight: '1.5',
                   fontWeight: m.sender === 'user' ? '600' : '400',
@@ -199,9 +197,9 @@ export const AIChatbotWidget = () => {
               style={{
                 padding: '10px 14px',
                 borderRadius: '10px',
-                background: 'linear-gradient(135deg, #00f2fe, #7928ca)',
+                background: '#fafafa',
                 border: 'none',
-                color: '#040814',
+                color: '#09090b',
                 cursor: 'pointer'
               }}
             >

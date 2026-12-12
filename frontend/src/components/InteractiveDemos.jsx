@@ -101,7 +101,7 @@ export const InteractiveDemos = () => {
           <span className="pill-badge purple" style={{ marginBottom: '12px' }}>
             <Zap size={14} /> Live Architecture Sandbox
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: '800' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 600 }}>
             Interactive <span className="gradient-text">AI & ML Pipeline Simulators</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '12px auto 0' }}>
@@ -116,7 +116,7 @@ export const InteractiveDemos = () => {
             className={`btn-secondary ${activeTab === 'expense' ? 'gradient-border' : ''}`}
             style={{
               borderColor: activeTab === 'expense' ? 'var(--primary-cyan)' : 'var(--border-color)',
-              background: activeTab === 'expense' ? 'rgba(0, 242, 254, 0.12)' : 'rgba(255, 255, 255, 0.05)'
+              background: activeTab === 'expense' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.05)'
             }}
           >
             <Layers size={18} /> Expense Anomaly Multi-Stage AI
@@ -126,7 +126,7 @@ export const InteractiveDemos = () => {
             className={`btn-secondary ${activeTab === 'fraud' ? 'gradient-border' : ''}`}
             style={{
               borderColor: activeTab === 'fraud' ? 'var(--primary-cyan)' : 'var(--border-color)',
-              background: activeTab === 'fraud' ? 'rgba(0, 242, 254, 0.12)' : 'rgba(255, 255, 255, 0.05)'
+              background: activeTab === 'fraud' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.05)'
             }}
           >
             <Zap size={18} /> Real-Time Kafka & Spark Streaming
@@ -136,7 +136,7 @@ export const InteractiveDemos = () => {
             className={`btn-secondary ${activeTab === 'aviation' ? 'gradient-border' : ''}`}
             style={{
               borderColor: activeTab === 'aviation' ? 'var(--primary-cyan)' : 'var(--border-color)',
-              background: activeTab === 'aviation' ? 'rgba(0, 242, 254, 0.12)' : 'rgba(255, 255, 255, 0.05)'
+              background: activeTab === 'aviation' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.05)'
             }}
           >
             <Compass size={18} /> Aviation VFR Chart Georeferencer
@@ -167,7 +167,7 @@ export const InteractiveDemos = () => {
                   style={{
                     padding: '16px',
                     borderRadius: '12px',
-                    background: idx === expenseStep ? 'rgba(0, 242, 254, 0.1)' : 'rgba(255, 255, 255, 0.03)',
+                    background: idx === expenseStep ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.03)',
                     border: idx === expenseStep ? '1px solid var(--primary-cyan)' : '1px solid rgba(255, 255, 255, 0.08)',
                     transition: 'all 0.3s ease'
                   }}
@@ -189,12 +189,12 @@ export const InteractiveDemos = () => {
               borderRadius: '12px',
               padding: '20px',
               fontFamily: 'Fira Code, monospace',
-              border: '1px solid rgba(0, 242, 254, 0.2)'
+              border: '1px solid rgba(255, 255, 255, 0.12)'
             }}>
               <div style={{ color: 'var(--text-subtle)', fontSize: '0.8rem', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Terminal size={14} /> // Execution Console Log - Step {expenseStep + 1} of 4
               </div>
-              <div style={{ color: '#00f2fe', fontSize: '0.9rem' }}>
+              <div style={{ color: '#e4e4e7', fontSize: '0.9rem' }}>
                 {expenseSteps[expenseStep].output}
               </div>
             </div>
@@ -277,7 +277,7 @@ export const InteractiveDemos = () => {
                   background: 'radial-gradient(circle at center, #0f2027, #203a43, #2c5364)',
                   position: 'relative',
                   cursor: 'crosshair',
-                  border: '1px solid rgba(0, 242, 254, 0.4)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
                   overflow: 'hidden'
                 }}
               >
@@ -285,7 +285,7 @@ export const InteractiveDemos = () => {
                   GREEK AIP VFR CHART (ATHENS TMA)
                 </div>
                 {/* Simulated Grid Lines */}
-                <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(0, 242, 254, 0.15) 1px, transparent 0)', backgroundSize: '30px 30px' }} />
+                <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0)', backgroundSize: '30px 30px' }} />
                 
                 {/* Selected Point Marker */}
                 <div
@@ -296,8 +296,8 @@ export const InteractiveDemos = () => {
                     width: '16px',
                     height: '16px',
                     borderRadius: '50%',
-                    background: '#ff0080',
-                    boxShadow: '0 0 15px #ff0080',
+                    background: '#fafafa',
+                    boxShadow: 'none',
                     border: '2px solid #fff'
                   }}
                 />
@@ -311,9 +311,9 @@ export const InteractiveDemos = () => {
                 </h4>
                 <div style={{ fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '10px', fontFamily: 'Fira Code, monospace' }}>
                   <div>Pixel Coords: <span style={{ color: '#fff' }}>[{selectedPoint.x}px, {selectedPoint.y}px]</span></div>
-                  <div>Latitude (DMS): <span style={{ color: '#00f2fe' }}>{selectedPoint.lat}</span></div>
-                  <div>Longitude (DMS): <span style={{ color: '#00f2fe' }}>{selectedPoint.lon}</span></div>
-                  <div>Feature Detected: <span style={{ color: '#c084fc' }}>VOR/DME Reporting Node</span></div>
+                  <div>Latitude (DMS): <span style={{ color: '#e4e4e7' }}>{selectedPoint.lat}</span></div>
+                  <div>Longitude (DMS): <span style={{ color: '#e4e4e7' }}>{selectedPoint.lon}</span></div>
+                  <div>Feature Detected: <span style={{ color: '#e4e4e7' }}>VOR/DME Reporting Node</span></div>
                   <div>OCR Neatline Affine Error: <span style={{ color: '#10b981' }}>&lt; 0.02 px</span></div>
                 </div>
               </div>

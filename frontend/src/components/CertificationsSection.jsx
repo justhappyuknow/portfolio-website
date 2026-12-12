@@ -24,7 +24,7 @@ export const CertificationsSection = () => {
           <span className="pill-badge purple" style={{ marginBottom: '12px' }}>
             <ShieldCheck size={14} /> Verified Industry Credentials
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: '800' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 600 }}>
             Databricks & Anthropic <span className="gradient-text">Certifications</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '12px auto 0' }}>
@@ -43,7 +43,7 @@ export const CertificationsSection = () => {
                 display: 'flex',
                 flexDirection: 'column',
                 justify: 'space-between',
-                borderColor: cert.badgeColor ? `${cert.badgeColor}44` : undefined
+                borderColor: 'rgba(255, 255, 255, 0.08)'
               }}
             >
               <div>
@@ -53,16 +53,16 @@ export const CertificationsSection = () => {
                     width: '50px',
                     height: '50px',
                     borderRadius: '12px',
-                    background: `${cert.badgeColor}22`,
-                    color: cert.badgeColor,
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    color: '#fafafa',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    border: `1px solid ${cert.badgeColor}44`
+                    border: '1px solid rgba(255, 255, 255, 0.1)'
                   }}>
                     {getIcon(cert.icon)}
                   </div>
-                  <span className="pill-badge" style={{ borderColor: cert.badgeColor, color: cert.badgeColor, fontSize: '0.75rem' }}>
+                  <span className="pill-badge" style={{ fontSize: '0.75rem' }}>
                     {cert.level}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export const CertificationsSection = () => {
                   </span>
                   {cert.skillsCovered.map((skill, idx) => (
                     <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-                      <CheckCircle2 size={14} style={{ color: cert.badgeColor }} />
+                      <CheckCircle2 size={14} style={{ color: '#a1a1aa' }} />
                       {skill}
                     </div>
                   ))}
@@ -105,8 +105,8 @@ export const CertificationsSection = () => {
                   style={{
                     padding: '6px 12px',
                     fontSize: '0.75rem',
-                    borderColor: `${cert.badgeColor}66`,
-                    color: cert.badgeColor,
+                    borderColor: 'rgba(255, 255, 255, 0.12)',
+                    color: '#fafafa',
                     width: '100%',
                     justify: 'center'
                   }}

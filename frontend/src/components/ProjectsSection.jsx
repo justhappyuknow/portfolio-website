@@ -29,7 +29,7 @@ export const ProjectsSection = () => {
           <span className="pill-badge purple" style={{ marginBottom: '12px' }}>
             <Cpu size={14} /> Production Enterprise Case Studies
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: '800' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 600 }}>
             Featured <span className="gradient-text">AI & Engineering Projects</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '12px auto 0' }}>
@@ -50,10 +50,10 @@ export const ProjectsSection = () => {
                 fontWeight: '600',
                 cursor: 'pointer',
                 transition: 'all 0.25s ease',
-                background: selectedCategory === cat ? 'linear-gradient(135deg, #00f2fe, #4facfe)' : 'rgba(255, 255, 255, 0.05)',
-                color: selectedCategory === cat ? '#040814' : 'var(--text-muted)',
-                border: selectedCategory === cat ? 'none' : '1px solid var(--border-color)',
-                boxShadow: selectedCategory === cat ? '0 4px 15px rgba(0, 242, 254, 0.3)' : 'none'
+                background: selectedCategory === cat ? '#fafafa' : 'rgba(255, 255, 255, 0.04)',
+                color: selectedCategory === cat ? '#09090b' : 'var(--text-muted)',
+                border: selectedCategory === cat ? '1px solid #fafafa' : '1px solid var(--border-color)',
+                boxShadow: 'none'
               }}
             >
               {cat}
@@ -150,7 +150,7 @@ export const ProjectsSection = () => {
                 <span className="pill-badge purple" style={{ marginBottom: '8px' }}>
                   {activeModalProject.domainTag}
                 </span>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: '800', marginTop: '6px' }}>
+                <h2 style={{ fontSize: '1.8rem', fontWeight: 600, marginTop: '6px' }}>
                   {activeModalProject.title}
                 </h2>
               </div>
@@ -164,7 +164,7 @@ export const ProjectsSection = () => {
                   background: '#04060a',
                   padding: '20px',
                   borderRadius: '12px',
-                  border: '1px solid rgba(0, 242, 254, 0.2)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
                   fontFamily: 'Fira Code, monospace',
                   fontSize: '0.825rem',
                   color: '#38ef7d',

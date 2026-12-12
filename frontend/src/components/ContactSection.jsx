@@ -18,29 +18,22 @@ export const ContactSection = () => {
     setStatus({ loading: true, success: false, message: '' });
 
     try {
-      const response = await fetch('http://localhost:8000/api/contact/', {
+      const response = await fetch('/api/contact/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-      if (response.ok) {
-        const resData = await response.json();
-        setStatus({ loading: false, success: true, message: resData.message });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-        return;
-      }
-    } catch (err) {
-      // Fallback response if Django server isn't running
-    }
+      const responseData = await response.json().catch(() => ({}));
 
-    setTimeout(() => {
-      setStatus({
-        loading: false,
-        success: true,
-        message: `Thank you ${formData.name}! Your message has been sent successfully. Pariyashi will reach out to you at ${formData.email}.`
-      });
+      if (!response.ok) {
+        throw new Error(responseData.error || 'Unable to send your message. Please try again.');
+      }
+
+      setStatus({ loading: false, success: true, message: responseData.message });
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 800);
+    } catch (error) {
+      setStatus({ loading: false, success: false, message: error.message });
+    }
   };
 
   return (
@@ -51,7 +44,7 @@ export const ContactSection = () => {
           <span className="pill-badge purple" style={{ marginBottom: '12px' }}>
             <MessageSquare size={14} /> Get In Touch
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: '800' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 600 }}>
             Let's Build <span className="gradient-text">Intelligent AI Solutions</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '600px', margin: '12px auto 0' }}>
@@ -76,7 +69,7 @@ export const ContactSection = () => {
                   href={`mailto:${profile.social.email}`}
                   style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: '#f8fafc', fontSize: '0.95rem' }}
                 >
-                  <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(0, 242, 254, 0.1)', color: 'var(--primary-cyan)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.06)', color: '#fafafa', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Mail size={20} />
                   </div>
                   <div>
@@ -91,7 +84,7 @@ export const ContactSection = () => {
                   rel="noopener noreferrer"
                   style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: '#f8fafc', fontSize: '0.95rem' }}
                 >
-                  <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(121, 40, 202, 0.15)', color: '#c084fc', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.06)', color: '#fafafa', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Globe size={20} />
                   </div>
                   <div>
@@ -118,7 +111,7 @@ export const ContactSection = () => {
             </div>
 
             <div style={{ marginTop: '36px', paddingTop: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', fontSize: '0.8rem', color: 'var(--text-subtle)' }}>
-              ⚡ Backed by Django API (`/api/contact/`) & React Frontend
+              {/* ⚡ Backed by Django API (`/api/contact/`) & React Frontend */}
             </div>
           </div>
 
@@ -224,6 +217,12 @@ export const ContactSection = () => {
               {status.success && (
                 <div style={{ padding: '12px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <CheckCircle2 size={16} /> {status.message}
+                </div>
+              )}
+
+              {status.message && !status.success && (
+                <div style={{ padding: '12px', borderRadius: '8px', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', fontSize: '0.875rem' }}>
+                  {status.message}
                 </div>
               )}
 

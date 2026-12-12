@@ -1,21 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --bg-dark: #07090e;
-  --bg-card: rgba(15, 23, 42, 0.65);
-  --bg-card-hover: rgba(30, 41, 59, 0.85);
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-highlight: rgba(0, 242, 254, 0.4);
-  
-  --primary-cyan: #00f2fe;
-  --primary-blue: #4facfe;
-  --primary-purple: #7928ca;
-  --primary-pink: #ff0080;
-  --primary-emerald: #10b981;
+  --bg-dark: #09090b;
+  --bg-card: rgba(24, 24, 27, 0.72);
+  --bg-card-hover: rgba(39, 39, 42, 0.9);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(255, 255, 255, 0.22);
 
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
+  --primary-cyan: #fafafa;
+  --primary-blue: #e4e4e7;
+  --primary-purple: #a1a1aa;
+  --primary-pink: #d4d4d8;
+  --primary-emerald: #34d399;
+
+  --text-main: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
 
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -61,7 +61,7 @@ body {
   border: 1px solid var(--border-color);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-cyan);
+  background: #3f3f46;
 }
 
 /* Typography Utility */
@@ -71,22 +71,12 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--primary-blue) 50%, var(--primary-purple) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-text-alt {
-  background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
+.gradient-text,
+.gradient-text-alt,
 .gradient-text-purple {
-  background: linear-gradient(135deg, #f39c12 0%, var(--primary-pink) 50%, var(--primary-purple) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
 }
 
 /* Glassmorphism Card Base */
@@ -104,8 +94,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .glass-card:hover {
   border-color: var(--border-highlight);
-  transform: translateY(-4px);
-  box-shadow: var(--glow-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .glass-panel {
@@ -124,16 +114,16 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 9999px;
   font-size: 0.825rem;
   font-weight: 500;
-  background: rgba(0, 242, 254, 0.08);
-  color: var(--primary-cyan);
-  border: 1px solid rgba(0, 242, 254, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   transition: all 0.2s ease;
 }
 
 .pill-badge.purple {
-  background: rgba(121, 40, 202, 0.12);
-  color: #c084fc;
-  border-color: rgba(121, 40, 202, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d4d4d8;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .pill-badge.emerald {
@@ -156,18 +146,18 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.95rem;
-  background: linear-gradient(135deg, var(--primary-cyan), var(--primary-blue));
-  color: #040814;
-  border: none;
+  background: #fafafa;
+  color: #09090b;
+  border: 1px solid #fafafa;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.35);
-  transition: all 0.25s ease;
+  box-shadow: none;
+  transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 28px rgba(0, 242, 254, 0.55);
+  background: #ffffff;
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -209,7 +199,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .modal-content {
   background: #0f172a;
-  border: 1px solid rgba(0, 242, 254, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   width: 100%;
   max-width: 900px;

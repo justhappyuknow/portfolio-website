@@ -29,7 +29,7 @@ export const SkillsSection = () => {
           <span className="pill-badge" style={{ marginBottom: '12px' }}>
             <Terminal size={14} /> Full-Stack AI Toolkit
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: '800' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 600 }}>
             Technical <span className="gradient-text">Skills & Capabilities</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '12px auto 0' }}>
@@ -62,7 +62,7 @@ export const SkillsSection = () => {
                       transition: 'all 0.2s ease'
                     }}
                     onMouseEnter={(e) => {
-                      e.target.style.borderColor = '#00f2fe';
+                      e.target.style.borderColor = 'rgba(255, 255, 255, 0.35)';
                       e.target.style.transform = 'translateY(-2px)';
                     }}
                     onMouseLeave={(e) => {

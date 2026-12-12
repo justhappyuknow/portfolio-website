@@ -11,10 +11,10 @@ export const ExperienceSection = () => {
         
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <span className="pill-badge emerald" style={{ marginBottom: '12px' }}>
+          <span className="pill-badge" style={{ marginBottom: '12px' }}>
             <Briefcase size={14} /> Career Growth Story
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: '800' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 600 }}>
             Professional <span className="gradient-text">Work History</span>
           </h2>
           <p style={{ color: 'var(--text-muted)', maxWidth: '650px', margin: '12px auto 0' }}>

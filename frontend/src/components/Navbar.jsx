@@ -33,8 +33,8 @@ export const Navbar = () => {
         zIndex: 900,
         padding: scrolled ? '12px 24px' : '20px 32px',
         transition: 'all 0.3s ease',
-        background: scrolled ? 'rgba(7, 9, 14, 0.85)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
+        background: scrolled ? 'rgba(9, 9, 11, 0.92)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(12px)' : 'none',
         borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.08)' : 'none'
       }}
     >
@@ -42,22 +42,22 @@ export const Navbar = () => {
         {/* Brand Logo */}
         <a href="#hero" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{
-            width: '40px',
-            height: '40px',
-            borderRadius: '10px',
-            background: 'linear-gradient(135deg, #00f2fe, #7928ca)',
+            width: '36px',
+            height: '36px',
+            borderRadius: '8px',
+            border: '1px solid rgba(255, 255, 255, 0.16)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#040814',
-            fontWeight: '900',
+            color: '#fafafa',
+            fontWeight: '600',
             fontFamily: 'Fira Code, monospace',
-            boxShadow: '0 0 15px rgba(0, 242, 254, 0.4)'
+            fontSize: '0.78rem'
           }}>
             PS
           </div>
-          <span style={{ fontSize: '1.2rem', fontWeight: '700', fontFamily: 'Outfit, sans-serif', color: '#fff', letterSpacing: '-0.02em' }}>
-            Pariyashi <span className="gradient-text">Sahu</span>
+          <span style={{ fontSize: '1.05rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif', color: '#fafafa', letterSpacing: '-0.02em' }}>
+            Pariyashi Sahu
           </span>
         </a>
 
@@ -74,7 +74,7 @@ export const Navbar = () => {
                 fontWeight: '500',
                 transition: 'all 0.2s ease'
               }}
-              onMouseEnter={(e) => (e.target.style.color = '#00f2fe')}
+              onMouseEnter={(e) => (e.target.style.color = '#fafafa')}
               onMouseLeave={(e) => (e.target.style.color = '#94a3b8')}
             >
               {link.name}
@@ -115,7 +115,7 @@ export const Navbar = () => {
           background: 'rgba(15, 23, 42, 0.95)',
           backdropFilter: 'blur(20px)',
           padding: '24px',
-          borderBottom: '1px solid rgba(0, 242, 254, 0.2)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           flexDirection: 'column',
           gap: '16px'

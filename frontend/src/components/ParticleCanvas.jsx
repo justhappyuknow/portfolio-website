@@ -29,7 +29,7 @@ export const ParticleCanvas = () => {
         vx: (Math.random() - 0.5) * 0.6,
         vy: (Math.random() - 0.5) * 0.6,
         radius: Math.random() * 2 + 1,
-        color: Math.random() > 0.5 ? '#00f2fe' : '#7928ca'
+        color: 'rgba(228, 228, 231, 0.7)'
       });
     }
 
@@ -58,8 +58,7 @@ export const ParticleCanvas = () => {
         ctx.beginPath();
         ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
         ctx.fillStyle = p1.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p1.color;
+        ctx.shadowBlur = 0;
         ctx.fill();
 
         // Connect nearby particles
@@ -73,7 +72,7 @@ export const ParticleCanvas = () => {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 242, 254, ${1 - dist / 130 * 0.8})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 130) * 0.18})`;
             ctx.lineWidth = 0.5;
             ctx.shadowBlur = 0;
             ctx.stroke();
@@ -88,7 +87,7 @@ export const ParticleCanvas = () => {
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(mouseX, mouseY);
-          ctx.strokeStyle = `rgba(121, 40, 202, ${1 - mdist / 150 * 0.9})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - mdist / 150) * 0.28})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -117,7 +116,7 @@ export const ParticleCanvas = () => {
         height: '100%',
         pointerEvents: 'none',
         zIndex: 0,
-        opacity: 0.6
+        opacity: 0.45
       }}
     />
   );

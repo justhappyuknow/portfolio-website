@@ -18,19 +18,19 @@ export const Footer = () => {
               width: '32px',
               height: '32px',
               borderRadius: '8px',
-              background: 'linear-gradient(135deg, #00f2fe, #7928ca)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#040814',
-              fontWeight: '800',
+              color: '#fafafa',
+              fontWeight: '600',
               fontFamily: 'Fira Code, monospace',
-              fontSize: '0.85rem'
+              fontSize: '0.75rem'
             }}>
               PS
             </div>
-            <span style={{ fontWeight: '700', fontSize: '1rem', color: '#fff' }}>
-              Pariyashi Sahu <span className="gradient-text">Portfolio</span>
+            <span style={{ fontWeight: '600', fontSize: '0.95rem', color: '#fafafa' }}>
+              Pariyashi Sahu
             </span>
           </div>
 
