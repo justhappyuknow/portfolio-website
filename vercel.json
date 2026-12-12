@@ -1,5 +1,5 @@
 {
-  "installCommand": "uv pip install --system -r requirements.txt",
+  "installCommand": "npm install --prefix frontend",
   "buildCommand": "bash build.sh",
   "outputDirectory": "frontend/dist",
   "rewrites": [
